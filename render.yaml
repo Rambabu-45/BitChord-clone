@@ -25,5 +25,7 @@ services:
         value: "900000"
       - key: JAM_TRUST_PROXY
         value: "true"
+      - key: JAM_ALLOWED_ORIGINS
+        value: "https://bitchord-clone-rambabu.netlify.app,http://localhost:5173"
       - key: JAM_PUBLIC_ORIGIN
-        sync: false
+        value: "https://bitchord-clone-party.onrender.com"

@@ -8,6 +8,7 @@
 [build.environment]
   NODE_VERSION = "22"
   VITE_PARTY_SERVER_URL = "https://bitchord-clone-party.onrender.com"
+  VITE_ANDROID_APP_URL = "https://github.com/Rambabu-45/BitChord-clone"
   BITCHORD_SITE_ORIGINS = "https://bitchord-clone-rambabu.netlify.app,http://localhost:5173"
 
 [[redirects]]
