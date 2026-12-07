@@ -1,0 +1,16 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  base = "web"
+  command = "npx --yes pnpm@12.11.2 build:site"
+  publish = "app/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  VITE_PARTY_SERVER_URL = "https://bitchord-clone-party.onrender.com"
+  BITCHORD_SITE_ORIGINS = "https://bitchord-clone-rambabu.netlify.app,http://localhost:5173"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
