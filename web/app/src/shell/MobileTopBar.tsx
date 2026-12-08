@@ -1,4 +1,5 @@
 import { Menu } from 'lucide-react';
+import { APP_NAME } from '@/brand';
 import { PrefetchLink } from '@/components/PrefetchLink';
 import { LogoMark } from '@/components/icons/LogoMark';
 import { useUi } from '@/state/ui';
@@ -11,9 +12,11 @@ export function MobileTopBar() {
       <button className="grid size-11 place-items-center rounded-full" aria-label="Open menu" onClick={() => setDrawerOpen(true)}>
         <Menu size={22} strokeWidth={2} />
       </button>
-      <PrefetchLink to="/home" className="inline-flex items-center gap-1.5 justify-self-center type-[700_16px/20px]" aria-label="BitChord, Home">
-        <LogoMark size={20} className="text-primary" />
-        <span>BitChord</span>
+      <PrefetchLink to="/home" className="inline-flex items-center gap-2 justify-self-center type-[700_16px/20px] tracking-[-0.01em]" aria-label={`${APP_NAME}, Home`}>
+        <span className="grid size-6 place-items-center rounded-[7px] bg-[linear-gradient(135deg,var(--keyColorBG),var(--accentSecondary))] text-white">
+          <LogoMark size={15} className="text-white" />
+        </span>
+        <span>{APP_NAME}</span>
       </PrefetchLink>
       <span className="w-11" />
     </header>

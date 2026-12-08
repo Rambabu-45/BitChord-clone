@@ -63,8 +63,13 @@ export function PlayerBar() {
             <button className={transport} disabled={!hasTrack} aria-label="Previous" onClick={previous}>
               <BackwardIcon size={26} />
             </button>
-            <button className={transport} disabled={!hasTrack} aria-label={playing ? 'Pause' : 'Play'} onClick={togglePlay}>
-              {playing ? <PauseIcon size={28} /> : <PlayIcon size={28} />}
+            <button
+              className="grid size-8 place-items-center rounded-full bg-pill-bg text-pill shadow-sm transition-transform duration-150 enabled:hover:scale-105 enabled:active:scale-95 disabled:opacity-40"
+              disabled={!hasTrack}
+              aria-label={playing ? 'Pause' : 'Play'}
+              onClick={togglePlay}
+            >
+              {playing ? <PauseIcon size={20} /> : <PlayIcon size={20} />}
             </button>
             <button className={transport} disabled={!hasTrack || !hasNext} aria-label="Next" onClick={next}>
               <ForwardIcon size={26} />

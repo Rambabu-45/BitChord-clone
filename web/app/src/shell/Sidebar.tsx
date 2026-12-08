@@ -1,5 +1,6 @@
-import { ArrowUpRight, ListMusic, Settings } from 'lucide-react';
+import { ArrowUpRight, ListMusic, Radio, Settings } from 'lucide-react';
 import { MdOutlineExtension } from 'react-icons/md';
+import { APP_NAME, EXTENSION_NAME } from '@/brand';
 import { PrefetchLink, PrefetchNavLink } from '@/components/PrefetchLink';
 import { LogoMark } from '@/components/icons/LogoMark';
 import {
@@ -21,6 +22,7 @@ import { useLibraryPlaylists, useSignedIn } from '@/data/music/queries';
 import { useSpotifyPlaylists } from '@/data/spotify/queries';
 import { useExtensionUpdate } from '@/extension/useExtensionUpdate';
 import { useSpotifySignedIn } from '@/extension/useSpotifyAuth';
+import { useParty } from '@/party/useParty';
 import { useUi } from '@/state/ui';
 import { AccountButton } from './AccountButton';
 
@@ -52,7 +54,7 @@ const LIBRARY: NavItem[] = (Object.keys(LIBRARY_ICONS) as (keyof typeof LIBRARY_
 
 // A sidebar row; NavLink sets aria-current on the page's own row.
 const item =
-  'group flex h-9 items-center gap-2 mb-0.5 p-1 rounded-nav type-body-reduced text-primary hover:bg-quinary aria-[current=page]:bg-nav-selected';
+  'group flex h-9 items-center gap-2.5 mb-0.5 px-2 py-1 rounded-nav type-body-reduced text-primary transition-colors hover:bg-quinary aria-[current=page]:bg-nav-selected aria-[current=page]:font-semibold aria-[current=page]:shadow-[inset_0_0_0_1px_var(--glassBorderAccent)]';
 // Apple's glyphs, drawn at 24px (their 24-unit box), which the user preferred to Apple's own 28px.
 const icon = 'inline-grid size-6 flex-none place-items-center text-primary group-aria-[current=page]:text-key';
 const navLabel = 'min-w-0 truncate';
@@ -140,6 +142,7 @@ export function Sidebar() {
   const update = useExtensionUpdate();
   const signedIn = useSignedIn();
   const spotifySignedIn = useSpotifySignedIn();
+  const party = useParty();
   const close = () => setDrawerOpen(false);
 
   return (
@@ -150,11 +153,12 @@ export function Sidebar() {
         data-open={drawerOpen}
         aria-label="Main"
       >
-        <div className="mt-2 ml-2 flex h-18 items-center px-5">
-          <PrefetchLink to="/home" className="inline-flex items-center gap-2 rounded-[6px]" aria-label="BitChord, Home" onClick={close}>
-            {/* White on dark, as Apple's own wordmark; it follows the label colour so it stays visible in light. */}
-            <LogoMark size={22} className="text-primary" />
-            <span className="type-[700_19px/24px] tracking-[-0.01em]">BitChord</span>
+        <div className="mt-2 ml-1 flex h-18 items-center px-4">
+          <PrefetchLink to="/home" className="inline-flex items-center gap-2.5 rounded-[10px] py-1 pr-2" aria-label={`${APP_NAME}, Home`} onClick={close}>
+            <span className="grid size-8 place-items-center rounded-[9px] bg-[linear-gradient(135deg,var(--keyColorBG),var(--accentSecondary))] text-white shadow-[0_4px_14px_var(--ambientGlowA)]">
+              <LogoMark size={19} className="text-white" />
+            </span>
+            <span className="type-[700_19px/24px] tracking-[-0.02em] text-primary">{APP_NAME}</span>
           </PrefetchLink>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto pr-3 pl-5 [scrollbar-width:none]">
@@ -162,13 +166,22 @@ export function Sidebar() {
           {signedIn && <LibraryNav onNavigate={close} />}
           {spotifySignedIn && <SpotifyNav onNavigate={close} />}
         </div>
-        <div className="flex flex-col gap-2 pt-3 pr-3 pb-5 pl-5">
+        <div className="flex flex-col gap-1.5 pt-3 pr-3 pb-5 pl-5">
+          {party.code && (
+            <PrefetchNavLink to="/settings/listen-together" className={item} onClick={close}>
+              <span className={icon}>
+                <Radio size={17} strokeWidth={2} className="text-green" />
+              </span>
+              <span className={navLabel}>Party {party.code}</span>
+              <span className="ml-auto size-2 rounded-full bg-green shadow-[0_0_8px_var(--systemGreen)]" aria-hidden="true" />
+            </PrefetchNavLink>
+          )}
           <PrefetchNavLink to="/extension" className={item} onClick={close}>
             {/* Chrome's own toolbar glyph for extensions (Material "extension"). */}
             <span className={icon}>
               <MdOutlineExtension size={18} />
             </span>
-            <span className={navLabel}>BitChord Extension</span>
+            <span className={navLabel}>{EXTENSION_NAME}</span>
             {update.state === 'available' && (
               <span className="ml-auto rounded-[10px] bg-key px-[7px] py-0.5 type-subhead-emphasized text-white" title={`Version ${update.latest.version} is available`}>
                 Update

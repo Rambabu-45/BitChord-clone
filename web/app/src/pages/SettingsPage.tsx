@@ -1,7 +1,8 @@
-import { ChevronRight, Users } from 'lucide-react';
+import { Check, ChevronRight, Users } from 'lucide-react';
 import { lazy, Suspense, useState, type ComponentType, type ReactNode } from 'react';
 import { MdOutlineExtension } from 'react-icons/md';
 import { SiApplemusic, SiDiscord, SiSpotify, SiYoutubemusic } from 'react-icons/si';
+import { EXTENSION_NAME } from '@/brand';
 import { PageHeader } from '@/components/PageHeader';
 import { PrefetchLink } from '@/components/PrefetchLink';
 import { useDiscord } from '@/extension/useDiscord';
@@ -12,6 +13,7 @@ import { useHistorySettings } from '@/playback/historyReporting';
 import { Select } from '@/components/Select';
 import { AUTOMIX_BARS } from '@/playback/automix/choices';
 import { CROSSFADE_CHOICES, usePlayer } from '@/state/player';
+import { THEME_PRESETS, useTheme, type AppearanceMode } from '@/state/theme';
 import { AppleMusicIntegration, AppleMusicToggles, CanvasToggle, DiscordIntegration, LyricSourcesAccess, SpotifyIntegration, Toggle } from './IntegrationSettings';
 import { settingsUi } from './settingsStyles';
 
@@ -66,6 +68,9 @@ export default function SettingsPage() {
   const shareHistory = useHistorySettings((s) => s.share);
   const setShareHistory = useHistorySettings((s) => s.setShare);
   const { setAutoplay, setCrossfade, setAutomix, setAutomixBars, setShowNerdStats } = usePlayer.getState();
+  const themePreset = useTheme((s) => s.preset);
+  const appearance = useTheme((s) => s.appearance);
+  const { setPreset, setAppearance } = useTheme.getState();
   const [lyrics, setLyrics] = useState(false);
   const present = extension.state === 'present';
   const discordText =
@@ -81,7 +86,66 @@ export default function SettingsPage() {
     <div className={settingsUi.centered}>
       <PageHeader title="Settings" />
       <div className={settingsUi.body}>
-        <h2 className={settingsUi.sectionHeader}>Account & Integrations</h2>
+        <h2 className={settingsUi.sectionHeader}>Appearance &amp; Theme</h2>
+        <section className={settingsUi.group}>
+          <div className={`${settingsUi.row} flex-col items-stretch gap-3`}>
+            <div className="flex items-center justify-between gap-3">
+              <span className={settingsUi.rowText}>
+                <span>Theme Preset</span>
+                <span className={settingsUi.rowDetail}>Obsidian glass accents and ambient canvas glow</span>
+              </span>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 max-sm:grid-cols-1" role="radiogroup" aria-label="Theme Preset">
+              {THEME_PRESETS.map((t) => {
+                const active = themePreset === t.id;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setPreset(t.id)}
+                    className={`group flex items-center gap-3 rounded-[10px] border px-3 py-2.5 text-left transition-all ${
+                      active
+                        ? 'border-key bg-nav-selected shadow-[0_0_0_1px_var(--keyColor)]'
+                        : 'border-divider bg-quinary hover:bg-quaternary'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="grid size-8 flex-none place-items-center rounded-[8px] border border-white/15 shadow-sm"
+                      style={{ background: `linear-gradient(135deg, ${t.swatches[1]} 0%, ${t.swatches[2]} 100%)` }}
+                    >
+                      {active && <Check size={14} strokeWidth={2.75} className="text-white drop-shadow" />}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate type-body-emphasized text-primary">{t.name}</span>
+                      <span className="block truncate type-footnote text-secondary">{t.tagline}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <label className={settingsUi.controlRow}>
+            <span className={settingsUi.rowText}>
+              <span>Color Mode</span>
+              <span className={settingsUi.rowDetail}>Switch between Obsidian Dark, crisp Light, or follow OS</span>
+            </span>
+            <Select<AppearanceMode>
+              label="Color Mode"
+              value={appearance}
+              options={[
+                { value: 'dark', label: 'Dark' },
+                { value: 'light', label: 'Light' },
+                { value: 'system', label: 'System' },
+              ]}
+              onChange={setAppearance}
+            />
+          </label>
+        </section>
+
+        <h2 className={settingsUi.sectionHeader}>Account &amp; Integrations</h2>
         <section className={settingsUi.group}>
           <div className={settingsUi.integration}>
             <Glyph Icon={SiYoutubemusic} color="#ffffff" ink="#ff0033" />
@@ -99,7 +163,7 @@ export default function SettingsPage() {
           <LinkRow
             to="/extension"
             icon={<Glyph Icon={MdOutlineExtension} color="#636366" />}
-            title="BitChord Extension"
+            title={EXTENSION_NAME}
             value={present ? `v${extension.extension.info.version}` : 'Not installed'}
           />
         </section>
@@ -108,7 +172,7 @@ export default function SettingsPage() {
             label="Share Listening Activity to YouTube"
             detail={
               present && !extension.extension.info.capabilities.includes('yt.stats')
-                ? 'Update the BitChord extension to share: this version can’t send plays to YouTube.'
+                ? 'Update the PulseWave extension to share: this version can’t send plays to YouTube.'
                 : 'Songs you play here go to your YouTube Music history and shape its recommendations.'
             }
             checked={shareHistory}

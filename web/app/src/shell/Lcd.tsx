@@ -122,7 +122,7 @@ export function Lcd() {
       {/* As Apple's: the artwork opens the full-screen player, with an expand glyph on hover. */}
       <button
         // A music video plays here in small, at 16:9.
-        className={`group/art relative block h-[34px] overflow-hidden rounded-[6px] bg-joe p-0 transition-[filter,opacity] ${video ? 'w-[60px] bg-black' : 'w-[34px]'}`}
+        className={`group/art relative block h-[34px] overflow-hidden rounded-[7px] bg-joe p-0 ring-1 ring-white/15 transition-[filter,opacity,transform] group-hover/pill:scale-[1.03] ${video ? 'w-[60px] bg-black' : 'w-[34px]'}`}
         aria-label="Open full screen player"
         onClick={() => openFullScreen(true)}
       >
@@ -203,7 +203,7 @@ function Progress() {
         aria-hidden="true"
       >
         <MixWindowHighlight />
-        <div ref={bar} className="relative size-full origin-left scale-x-(--progress) bg-secondary [--progress:0]" />
+        <div ref={bar} className="relative size-full origin-left scale-x-(--progress) bg-[linear-gradient(90deg,var(--keyColorBG),var(--accentSecondary))] [--progress:0]" />
       </div>
     </div>
   );

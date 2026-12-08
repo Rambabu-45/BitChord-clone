@@ -4,18 +4,18 @@
   --secondary: #0000008f;
   --group: #0000000d;
   --divider: #00000026;
-  --key: #d60017;
-  --bg: #ffffff;
+  --key: #4f46e5;
+  --bg: #f6f8fc;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --primary: #ffffffeb;
-    --secondary: #ffffffa3;
-    --group: #ffffff0d;
+    --primary: #f3f6ff;
+    --secondary: #a5b0cc;
+    --group: #ffffff0f;
     --divider: #ffffff1a;
-    --key: #fa586a;
-    --bg: #1f1f1f;
+    --key: #38bdf8;
+    --bg: #0b0e18;
   }
 }
 

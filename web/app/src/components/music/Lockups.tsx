@@ -44,7 +44,7 @@ function Byline({ item }: { item: MusicItem }) {
 function PlayPlatter({ item }: { item: MusicItem }) {
   return (
     <button
-      className="pointer-events-auto absolute bottom-2.5 left-2.5 grid size-[30px] place-items-center rounded-full bg-thin-material text-white [backdrop-filter:saturate(180%)_blur(60px)] hover:bg-key-bg"
+      className="pointer-events-auto absolute bottom-2.5 left-2.5 grid size-[32px] place-items-center rounded-full bg-thin-material text-white shadow-sm [backdrop-filter:saturate(180%)_blur(60px)] transition-all duration-150 hover:scale-110 hover:bg-key-bg"
       aria-label={`Play ${item.title}`}
       onClick={(e) => {
         e.preventDefault();
@@ -61,8 +61,10 @@ function PlayPlatter({ item }: { item: MusicItem }) {
 function LockupArtwork({ item, width, aspect }: { item: MusicItem; width: number; aspect: number }) {
   const href = hrefFor(item);
   return (
-    <div className="group/art relative rounded-artwork-md">
-      <Artwork src={item.thumbnail} displayWidth={width} aspect={aspect} radius="var(--radius-artwork-medium)" />
+    <div className="group/art relative overflow-hidden rounded-artwork-md transition-transform duration-300 ease-out hover:-translate-y-0.5">
+      <div className="transition-transform duration-300 ease-out group-hover/art:scale-[1.03]">
+        <Artwork src={item.thumbnail} displayWidth={width} aspect={aspect} radius="var(--radius-artwork-medium)" />
+      </div>
       {href ? (
         <PrefetchLink to={href} className={overlayLink} aria-label={item.title} />
       ) : (
@@ -128,7 +130,9 @@ export function VideoLockup({ item, width = 300 }: { item: MusicItem; width?: nu
 export function CircleLockup({ item, width = 160 }: { item: MusicItem; width?: number }) {
   return (
     <PrefetchLink to={hrefFor(item) ?? '#'} className="group/circle flex min-w-0 flex-col items-center gap-2.5">
-      <Artwork src={item.thumbnail} displayWidth={width} radius="50%" />
+      <div className="rounded-full transition-transform duration-200 ease-out group-hover/circle:scale-[1.03]">
+        <Artwork src={item.thumbnail} displayWidth={width} radius="50%" />
+      </div>
       <span className="max-w-full truncate text-center type-body group-hover/circle:underline">{item.title}</span>
     </PrefetchLink>
   );

@@ -640,12 +640,14 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BitChord Listen Together - Party {{.Code}}</title>
+    <title>PulseWave Listen Together - Party {{.Code}}</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: #0b0b0e;
-            color: #f3f3f7;
+            background-color: #090b12;
+            background-image: radial-gradient(circle at 20% 15%, rgba(99, 102, 241, 0.18), transparent 45%),
+                              radial-gradient(circle at 80% 85%, rgba(6, 182, 212, 0.14), transparent 45%);
+            color: #f4f6ff;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             min-height: 100vh;
             display: flex;
@@ -654,16 +656,16 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
             padding: 24px;
         }
         .container {
-            background: rgba(22, 22, 30, 0.85);
+            background: rgba(15, 20, 36, 0.84);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(129, 140, 248, 0.18);
             border-radius: 28px;
             max-width: 440px;
             width: 100%;
             padding: 36px 28px;
             text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(124, 77, 255, 0.1);
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55), 0 0 48px rgba(99, 102, 241, 0.18);
         }
         .badge {
             display: inline-flex;
@@ -734,7 +736,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
             display: block;
             width: 100%;
             padding: 16px 24px;
-            background: linear-gradient(135deg, #7c4dff 0%, #3d5afe 100%);
+            background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
             color: #ffffff;
             font-size: 16px;
             font-weight: 600;
@@ -743,7 +745,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
             border: none;
             cursor: pointer;
             transition: transform 0.15s ease, opacity 0.15s ease;
-            box-shadow: 0 8px 24px rgba(124, 77, 255, 0.35);
+            box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
         }
         .btn:hover {
             transform: translateY(-1px);
@@ -775,7 +777,7 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
                 <span>Listen Together • {{.MemberCount}} in party</span>
             </div>
             <h1>Join the Music Party</h1>
-            <p class="subtitle">Opening BitChord to sync playback in real time.</p>
+            <p class="subtitle">Opening PulseWave to sync playback in real time.</p>
             <div class="code-box">
                 <div class="code-label">Party Code</div>
                 <div class="code-val">{{.Code}}</div>
@@ -783,10 +785,10 @@ var inviteTemplate = template.Must(template.New("invite").Parse(`<!DOCTYPE html>
                     <div class="now-playing">🎵 {{.CurrentSongTitle}} - {{.CurrentSongArtist}}</div>
                 {{end}}
             </div>
-            <a id="joinBtn" href="{{.IntentURI}}" class="btn">Join Party in BitChord</a>
+            <a id="joinBtn" href="{{.IntentURI}}" class="btn">Join Party in PulseWave</a>
             <p class="footer-note">
                 Didn’t open automatically? Tap the button above.<br>
-                Don't have BitChord yet? <a href="https://github.com/kushagrasinghx/BitChord/releases" target="_blank" rel="noopener">Download it here</a>.
+                Don't have PulseWave yet? <a href="https://github.com/Rambabu-45/BitChord-clone" target="_blank" rel="noopener">View app &amp; releases</a>.
             </p>
             <script>
                 var intentUri = {{.IntentURI}};

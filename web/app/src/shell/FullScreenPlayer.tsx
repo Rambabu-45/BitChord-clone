@@ -58,7 +58,7 @@ function Scrubber() {
           <MixWindowHighlight />
           <div
             ref={bar}
-            className="relative size-full origin-left scale-x-(--progress) bg-secondary transition-[background-color] duration-120 ease-in [--progress:0] group-hover/hit:bg-primary group-data-dragging/scrub:bg-primary"
+            className="relative size-full origin-left scale-x-(--progress) bg-[linear-gradient(90deg,var(--keyColorBG),var(--accentSecondary))] transition-[opacity] duration-120 ease-in [--progress:0]"
           />
         </div>
       </div>
@@ -96,8 +96,8 @@ function Transport() {
       <button className={skip} disabled={!hasTrack} aria-label="Previous" onClick={previous}>
         <BackwardIcon size={40} />
       </button>
-      <button className={`${transportButton} size-14 text-primary`} disabled={!hasTrack} aria-label={playing ? 'Pause' : 'Play'} onClick={togglePlay}>
-        {playing ? <PauseIcon size={48} /> : <PlayIcon size={48} />}
+      <button className={`${transportButton} size-14 bg-white/14 text-primary shadow-[0_8px_24px_rgb(0_0_0/0.35)] enabled:hover:bg-white/22`} disabled={!hasTrack} aria-label={playing ? 'Pause' : 'Play'} onClick={togglePlay}>
+        {playing ? <PauseIcon size={44} /> : <PlayIcon size={44} />}
       </button>
       <button className={skip} disabled={!hasTrack || !hasNext} aria-label="Next" onClick={next}>
         <ForwardIcon size={40} />
